@@ -1,0 +1,79 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* Organic Wellness Theme - Light Mode Base with Dark Accents */
+        --background: 145 30% 98%; /* Soft Clean White with hint of green */
+        --foreground: 164 45% 15%; /* Deep Forest Green for text */
+
+        --card: 0 0% 100%;
+        --card-foreground: 164 45% 15%;
+
+        --popover: 0 0% 100%;
+        --popover-foreground: 164 45% 15%;
+
+        /* "Wellness" Primary - Healing Green */
+        --primary: 158 45% 45%; /* Natural Sage Green */
+        --primary-foreground: 0 0% 100%;
+
+        --secondary: 145 20% 96%; /* Very Light Moss Background */
+        --secondary-foreground: 164 45% 15%;
+
+        --muted: 145 10% 94%;
+        --muted-foreground: 164 20% 50%;
+
+        --accent: 35 40% 60%; /* Earthy Gold */
+        --accent-foreground: 164 45% 15%;
+
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+
+        --border: 145 20% 92%;
+        --input: 145 20% 92%;
+        --ring: 158 45% 45%;
+
+        --radius: 1rem;
+    }
+}
+
+@layer utilities {
+    .glass-panel {
+        @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-xl;
+    }
+    
+    .text-gradient {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-700 via-primary-500 to-primary-300;
+    }
+    
+    .text-wellness-gradient {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-800 via-primary-600 to-primary-400;
+    }
+
+    .fade-in {
+        @apply animate-fade-in;
+    }
+}
+
+@layer base {
+    body {
+        background-color: hsl(var(--background));
+        color: hsl(var(--foreground));
+        font-family: 'Manrope', sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        color: hsl(var(--foreground));
+    }
+    
+    * {
+        border-color: hsl(var(--border));
+        border-style: solid;
+    }
+}
